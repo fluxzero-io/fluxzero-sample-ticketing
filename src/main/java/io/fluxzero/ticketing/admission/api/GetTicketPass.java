@@ -21,7 +21,9 @@ import static io.fluxzero.ticketing.common.Checks.require;
 public record GetTicketPass(@NotNull TicketId ticketId) implements Request<GetTicketPass.Pass> {
     public record Pass(Ticket ticket, String title, Instant startsAt, ZoneId timeZone, String hall,
                        String section, String seat, String credential, CheckIn checkIn) {}
-    @HandleQuery Pass handle(User user) {
+    @HandleQuery Pass handle(User user) { return forOwner(ticketId, user); }
+
+    public static Pass forOwner(TicketId ticketId, User user) {
         Ticket ticket = Fluxzero.loadModel(ticketId).get();
         require(ticket != null, "Unknown ticket");
         if (!ticket.customerId().equals(user.id())) throw new UnauthorizedException("Ticket belongs to another customer");
