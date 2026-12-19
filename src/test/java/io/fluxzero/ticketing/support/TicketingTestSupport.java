@@ -35,6 +35,7 @@ public abstract class TicketingTestSupport {
     protected static final ReservationId R = new ReservationId("alice-order");
     protected static final PaymentId P = new PaymentId("attempt-1");
     protected static final InvoiceId I = new InvoiceId("invoice-1");
+    private static final Actor SYSTEM = new Actor("system", Set.of("OPERATOR", "PAYMENTS", "BILLING"));
     protected static final Actor ALICE = new Actor("alice", Set.of());
     protected static final Actor BOB = new Actor("bob", Set.of());
     protected static final Actor OPERATOR = new Actor("operator", Set.of("OPERATOR"));
@@ -50,7 +51,7 @@ public abstract class TicketingTestSupport {
                 return java.util.stream.Stream.of(ALICE, BOB, OPERATOR, PAYMENTS, BILLING, IDENTITY)
                         .filter(a -> a.id().equals(id.toString())).findFirst().orElse(null);
             }
-            @Override public User getSystemUser() { return new Actor("system", Set.of("OPERATOR", "PAYMENTS", "BILLING")); }
+            @Override public User getSystemUser() { return SYSTEM; }
         });
     }
     @AfterEach void cleanup() { TestFixture.shutDownActiveFixtures(); }
