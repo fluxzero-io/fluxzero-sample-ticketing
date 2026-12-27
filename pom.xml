@@ -26,7 +26,7 @@
     <java.version>25</java.version>
     <bouncycastle.version>1.87</bouncycastle.version>
     <pdfbox.version>3.0.8</pdfbox.version>
-    <zxing.version>3.5.4</zxing.version>
+    <zxing.version>3.6.0</zxing.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <fluxzero.package.tag>${project.version}</fluxzero.package.tag>
